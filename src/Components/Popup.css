@@ -1,0 +1,172 @@
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease-out;
+}
+
+.popup-content {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    transform: scale(0.8);
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    position: relative;
+    overflow: hidden;
+}
+
+.popup-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+}
+
+.popup-content.success::before {
+    background: #10B981;
+}
+
+.popup-content.error::before {
+    background: #EF4444;
+}
+
+.popup-content.warning::before {
+    background: #F59E0B;
+}
+
+.popup-icon-wrapper {
+    font-size: 60px;
+    margin-bottom: 20px;
+    animation: bounceIn 0.6s 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
+}
+
+.popup-icon.success {
+    color: #10B981;
+}
+
+.popup-icon.error {
+    color: #EF4444;
+}
+
+.popup-icon.warning {
+    color: #F59E0B;
+}
+
+.popup-title {
+    font-size: 24px;
+    color: #1F2937;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.popup-message {
+    font-size: 16px;
+    color: #6B7280;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.popup-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn-popup-confirm,
+.btn-popup-close {
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-popup-confirm {
+    background: #5563DE;
+    color: white;
+}
+
+.btn-popup-confirm:hover {
+    background: #434ebd;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(85, 99, 222, 0.3);
+}
+
+.btn-popup-cancel {
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: 1px solid #E5E7EB;
+    background: white;
+    color: #6B7280;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-popup-cancel:hover {
+    background: #F9FAFB;
+    color: #374151;
+}
+
+.btn-popup-close {
+    background: #F3F4F6;
+    color: #4B5563;
+}
+
+.btn-popup-close:hover {
+    background: #E5E7EB;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    60% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

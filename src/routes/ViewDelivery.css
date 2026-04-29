@@ -1,0 +1,259 @@
+.view_delivery-container {
+    padding: 24px;
+    background: #f8fafc;
+    min-height: 100vh;
+}
+
+.view-delivery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.btn-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #111;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-back:hover {
+    background: #f1f5f9;
+}
+
+.status-badge.detail-page {
+    padding: 8px 16px;
+    font-size: 13px;
+    border-radius: 30px;
+}
+
+.delivery-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+    align-items: start;
+}
+
+.detail-card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 24px;
+}
+
+.card-header {
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.card-header h2 {
+    font-size: 16px;
+    color: #111;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+}
+
+/* Route Styles */
+.route-details {
+    position: relative;
+    padding-left: 20px;
+}
+
+.route-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.route-icon {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+}
+
+.route-icon.pickup {
+    background: #3b82f6;
+    border: 3px solid #dbeafe;
+}
+
+.route-icon.dropoff {
+    background: #ef4444;
+    border: 3px solid #fee2e2;
+}
+
+.route-line {
+    position: absolute;
+    left: 25px;
+    top: 20px;
+    bottom: 20px;
+    width: 2px;
+    background: #e2e8f0;
+    border-style: dashed;
+}
+
+.route-content label {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.route-content p {
+    font-size: 15px;
+    color: #1e293b;
+    line-height: 1.5;
+}
+
+/* Package Info */
+.package-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.info-item label {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.info-item p {
+    font-size: 14px;
+    color: #111;
+    font-weight: 500;
+}
+
+.price-highlight {
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    color: #111 !important;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.package-img-wrapper {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.package-img-wrapper img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+}
+
+/* Sidebar Info */
+.user-info h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: #111;
+}
+
+.user-info p {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.not-assigned {
+    color: #94a3b8;
+    font-style: italic;
+    font-size: 13px;
+}
+
+/* Timeline */
+.timeline-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.timeline-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.time-label {
+    color: #64748b;
+    font-weight: 500;
+}
+
+.time-value {
+    color: #111;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* Admin Actions */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-update {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-update:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-update.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.btn-update.cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.btn-update.delivered {
+    background: #111;
+    color: white;
+}
+
+.btn-update:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 1024px) {
+    .delivery-grid {
+        grid-template-columns: 1fr;
+    }
+}
